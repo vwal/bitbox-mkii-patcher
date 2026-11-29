@@ -1,4 +1,4 @@
-/* Copyright (c) 2026 vwal. See LICENSE.txt. Browser-local display preference. */
+/* Copyright (c) 2026 vwal. See LICENSE.txt. Header controls and browser-local display preference. */
 (function () {
   "use strict";
   const key = "bitbox-patcher-theme";
@@ -23,6 +23,22 @@
   // Runs before the stylesheet/body to avoid flashing the wrong saved theme.
   apply();
   document.addEventListener("DOMContentLoaded", function () {
+    const projects = document.querySelector(".firmware-projects");
+    if (projects) {
+      document.addEventListener("click", function (event) {
+        if (projects.open && !projects.contains(event.target)) projects.open = false;
+      });
+      projects.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && projects.open) {
+          projects.open = false;
+          projects.querySelector("summary").focus();
+          event.preventDefault();
+        }
+      });
+      projects.addEventListener("focusout", function (event) {
+        if (event.relatedTarget && !projects.contains(event.relatedTarget)) projects.open = false;
+      });
+    }
     const button = document.getElementById("theme-toggle");
     if (!button) return;
     button.addEventListener("click", function () {

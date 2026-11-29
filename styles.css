@@ -313,6 +313,20 @@ details[open] summary > span { transform: rotate(45deg); }
 .earlier-badge { background:var(--earlier); color:var(--muted); }
 input:disabled + span { cursor:default; }
 
+
+.project-nav { position: relative; z-index: 2; margin-left: auto; }
+.firmware-projects { border: 0; }
+.firmware-projects summary { align-items: center; gap: 7px; min-height: 44px; padding: 6px 2px; color: var(--ink); white-space: nowrap; }
+.firmware-projects summary::after { content: ""; width: 6px; height: 6px; margin: -3px 2px 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.firmware-projects[open] summary::after { margin-top: 3px; transform: rotate(225deg); }
+.firmware-projects ul { position: absolute; top: 100%; right: 0; width: 214px; max-width: calc(100vw - 32px); margin: 0; padding: 5px; list-style: none; background: var(--card); color: var(--ink); border: 1px solid var(--control-border); border-radius: 8px; box-shadow: 0 6px 18px #0002; }
+.firmware-projects a, .upcoming-project { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 7px 10px; font-size: 13px; }
+.firmware-projects a { border-radius: 4px; text-decoration: none; font-weight: 600; }
+.firmware-projects a:hover, .firmware-projects a:focus-visible { background: var(--green-light); text-decoration: underline; }
+.firmware-projects a:focus-visible { outline-offset: -2px; }
+.upcoming-project { color: var(--muted); }
+.upcoming-project small { padding: 1px 6px; border-radius: 4px; background: var(--earlier); font-size: 10px; font-weight: 600; white-space: nowrap; }
+
 /* The theme switch shares the header row with the browser-local indicator. */
 .header-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
 .theme-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--control-border); border-radius: 22px; background: var(--card); color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap; }
@@ -326,6 +340,6 @@ input:disabled + span { cursor:default; }
   .header-actions { margin-left: auto; gap: 12px; }
 }
 @media (max-width: 440px) {
-  .site-header .brand { flex-basis: 100%; }
-  .header-actions { margin-left: 0; }
+  .site-header .brand { flex-basis: auto; }
+  .header-actions { flex-basis: 100%; margin-left: 0; }
 }
