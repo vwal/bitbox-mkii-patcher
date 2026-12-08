@@ -1,3 +1,20 @@
+# Bitbox MkII firmware 2.3.4+c13
+
+December 8, 2026. Apply directly to official MkII 2.3.4.
+
+- **FX4 Send per pad.** On **Pad → Pos**, select **FX4 Send**, press **INFO**, choose a free modulation slot, tap **Learn** and move a MIDI fader. For a full sweep, set the send’s base to **0%** and the slot amount to **+100%**. Save the preset to keep the assignment. FX1–3 sends already accept the same workflow.
+- **Master Sweep.** In **Tools → Mstr**, set **Section** to **Master FX**, tap **Swp Lrn** and move a controller. CC values **0 / 64 / 127** select the low-pass end, neutral and the high-pass end. The dial and controller share the base position, and existing CV or LFO modulation still applies. Tap the displayed assignment to clear it.
+- **FX1 delay Purge.** Open **FX1 → More**, tap **CC** beside **Purge**, then press and release a momentary MIDI button. The learning press leaves the current echoes ringing. The next press at **64 or higher** clears the delay tail once. A value **below 64** rearms it. Tap **Clr** to remove the assignment.
+
+Master Sweep and Purge save their assignments in Tools settings and work across presets. Both start unassigned, accept CC 0–119 on channels 1–16, and clear with a Tools reset. Choose different CCs or channels to control them independently.
+
+### Modulation fixes
+
+- **FX sends and Dry Level.** Fixed a bug that could leave a send stuck at its last level or back at the dial setting even though INFO still showed the MIDI or CV assignment. On Sample and Granular pads, editing a second mapping could interrupt the first. On Clip and Slicer pads, even a single mapping could stop responding.
+- **Tone and modulation sources.** Fixed the same problem for Drive, Filter 2 and Res 2. Adding or editing a mapping also preserves other assignments that use ENV, CHAOS, RAND or NET.
+
+Saved assignments remain compatible. Reload the preset after updating and try moving a mapped controller while GEN plays. The send dial shows the base level, so listen to the effect return to hear the modulation.
+
 # Bitbox MkII firmware 2.3.4+c12
 
 Released November 23, 2026. Apply directly to official MkII 2.3.4.

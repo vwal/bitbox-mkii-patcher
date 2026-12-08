@@ -11,15 +11,15 @@
   const RELEASE = Object.freeze({
     format: "bitbox-delta-v1",
     device: "1010music bitbox mkII",
-    version: "2.3.4+c12",
+    version: "2.3.4+c13",
     source: Object.freeze({
       size: 674896,
       sha256: "35ab7995ad0eca8484f3b28bc76389f10b2037dbb21a4a394e950d9329073e86",
     }),
     target: Object.freeze({
-      size: 785748,
-      sha256: "b860a1fc204097f613b53f3cb543c53652c1463d75577333b499db09e2a0d510",
-      version: "2.3.4+c12",
+      size: 786144,
+      sha256: "e2b9971d49da5ac9efea990cbdb3f246fd3f3df4c16bc969bbb8b19c4f28e7bf",
+      version: "2.3.4+c13",
       filename: "BITBOXMK2.bin",
     }),
   });

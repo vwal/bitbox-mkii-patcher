@@ -1,15 +1,15 @@
 # Bitbox MkII browser patcher
 
-[Open the patcher](https://vwal.github.io/bitbox-mkii-patcher/)
+[Open the browser patcher](https://vwal.github.io/bitbox-mkii-patcher/)
 
 An unofficial customization of 1010music Bitbox MkII firmware **2.3.4** to
-**2.3.4+c12**. This repository contains only the static website and a binary delta,
+**2.3.4+c13**. This repository contains only the static website and a binary delta,
 not the complete original or customized firmware.
 
 [Watch the first release (+c) video overview](https://youtu.be/OjgC4UoyOIA). The page also includes
 an optional player that loads only when requested. An updated video covering the later releases is coming soon.
 
-Released November 23, 2026. Bitbox MkII 2.3.4+c12 adds an external FX4 send, a one-shot waveform cue, per-pad reverb input selection and immediate hold-to-stop indicators.
+The +c13 release adds MIDI Learn for FX4 Send, Master Sweep and FX1 Purge. It also fixes intermittent MIDI and CV control of pad sends, Dry Level and Tone.
 
 ## Use
 
@@ -21,13 +21,13 @@ Released November 23, 2026. Bitbox MkII 2.3.4+c12 adds an external FX4 send, a o
 
 | Printable PDF | US Letter | A4 |
 | --- | --- | --- |
-| Firmware reference guide | [Download](bitbox-mkii-2.3.4c12-reference.pdf) | [Download](bitbox-mkii-2.3.4c12-reference-a4.pdf) |
-| Graphical navigation card | [Download](bitbox-mkii-2.3.4c12-quick-card.pdf) | [Download](bitbox-mkii-2.3.4c12-quick-card-a4.pdf) |
+| Firmware reference guide | [Download](bitbox-mkii-2.3.4c13-reference.pdf) | [Download](bitbox-mkii-2.3.4c13-reference-a4.pdf) |
+| Graphical navigation card | [Download](bitbox-mkii-2.3.4c13-quick-card.pdf) | [Download](bitbox-mkii-2.3.4c13-quick-card-a4.pdf) |
 
 For flashing, see the [official MkII manual](https://1010music.com/wp-content/uploads/2023/03/bitbox-mk2-2.0-user-manual-2023-03-01-clean.pdf).
 Copy the patched file to the card root. Power off, insert the card, hold INFO
 while powering on, and release INFO when the upgrade message appears. Allow
-about 30 seconds and wait for the automatic reboot. Confirm **2.3.4+c12** at the
+about 30 seconds and wait for the automatic reboot. Confirm **2.3.4+c13** at the
 lower-right of Menu (press HOME until it appears), or the top-right of Tools.
 
 The patcher verifies the entire original file with SHA-256 before applying any
@@ -42,6 +42,21 @@ filename must match exactly. With the unit powered off, insert the card, hold
 **INFO** while powering on, and release INFO when the upgrade message appears.
 Allow about 30 seconds and leave power on until the automatic reboot. Confirm
 **2.3.4** in the lower-right corner of the Menu screen.
+
+## New in 2.3.4+c13
+
+- **FX4 Send per pad.** On **Pad → Pos**, select **FX4 Send**, press **INFO**, choose a free modulation slot, tap **Learn** and move a MIDI fader. For a full sweep, set the send’s base to **0%** and the slot amount to **+100%**. Save the preset to keep the assignment. FX1–3 sends already accept the same workflow.
+- **Master Sweep.** In **Tools → Mstr**, set **Section** to **Master FX**, tap **Swp Lrn** and move a controller. CC values **0 / 64 / 127** select the low-pass end, neutral and the high-pass end. The dial and controller share the base position, and existing CV or LFO modulation still applies. Tap the displayed assignment to clear it.
+- **FX1 delay Purge.** Open **FX1 → More**, tap **CC** beside **Purge**, then press and release a momentary MIDI button. The learning press leaves the current echoes ringing. The next press at **64 or higher** clears the delay tail once. A value **below 64** rearms it. Tap **Clr** to remove the assignment.
+
+Master Sweep and Purge save their assignments in Tools settings and work across presets. Both start unassigned, accept CC 0–119 on channels 1–16, and clear with a Tools reset. Choose different CCs or channels to control them independently.
+
+### Modulation fixes
+
+- **FX sends and Dry Level.** Fixed a bug that could leave a send stuck at its last level or back at the dial setting even though INFO still showed the MIDI or CV assignment. On Sample and Granular pads, editing a second mapping could interrupt the first. On Clip and Slicer pads, even a single mapping could stop responding.
+- **Tone and modulation sources.** Fixed the same problem for Drive, Filter 2 and Res 2. Adding or editing a mapping also preserves other assignments that use ENV, CHAOS, RAND or NET.
+
+Saved assignments remain compatible. Reload the preset after updating and try moving a mapped controller while GEN plays. The send dial shows the base level, so listen to the effect return to hear the modulation.
 
 ## New in 2.3.4+c12 — November 23, 2026
 
@@ -128,7 +143,7 @@ Clock Stop does not mute all playing audio. Pitch and Sample Speed remain indepe
 
 ## All features and earlier releases
 
-See [features by area](FEATURE_LISTS.md) for the complete cumulative feature set and control locations. The website groups features by function and keeps “What did each release include?” collapsed by default. [CHANGELOG](CHANGELOG.md) records all twelve releases, +c (c1) through +c12.
+See [features by area](FEATURE_LISTS.md) for the complete cumulative feature set and control locations. The website groups features by function and keeps “What did each release include?” collapsed by default. [CHANGELOG](CHANGELOG.md) records the changes from +c (c1) through +c13.
 
 ## Privacy
 
@@ -152,7 +167,7 @@ The direct Watch on YouTube link is always available.
 | Image | Bytes | SHA-256 |
 | --- | ---: | --- |
 | Official 2.3.4 | 674,896 | `35ab7995ad0eca8484f3b28bc76389f10b2037dbb21a4a394e950d9329073e86` |
-| Customized 2.3.4+c12 | 785,748 | `b860a1fc204097f613b53f3cb543c53652c1463d75577333b499db09e2a0d510` |
+| Customized 2.3.4+c13 | 786,144 | `e2b9971d49da5ac9efea990cbdb3f246fd3f3df4c16bc969bbb8b19c4f28e7bf` |
 
 ## Hosting
 
